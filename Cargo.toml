@@ -1,0 +1,21 @@
+[package]
+name = "tile-splat"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT OR Apache-2.0"
+description = "Splat occupancy and constraint cells into NVFP4 VEC16_UE4M3 tile shape on CPU."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/tile-splat"
+homepage = "https://github.com/SuperInstance/tile-splat"
+keywords = ["occupancy", "tile", "nvfp4", "splat"]
+categories = ["science", "data-structures"]
+
+[lib]
+name = "tile_splat"
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
