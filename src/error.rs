@@ -49,10 +49,7 @@ impl fmt::Display for SplatError {
                 col,
                 rows,
                 cols,
-            } => write!(
-                f,
-                "index ({row}, {col}) is outside rows {rows} cols {cols}"
-            ),
+            } => write!(f, "index ({row}, {col}) is outside rows {rows} cols {cols}"),
             Self::TileTooLarge { rows, padded_k } => {
                 write!(f, "tile {rows} x {padded_k} overflows usize")
             }

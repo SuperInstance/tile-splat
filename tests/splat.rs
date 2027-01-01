@@ -62,7 +62,8 @@ fn width_100_pads_with_missing_to_next_legal_k() {
 #[test]
 fn width_16_pads_to_64_because_scale_columns_must_be_multiple_of_4() {
     assert_eq!(16 % 16, 0);
-    assert_ne!((16 / 16) % 4, 0);
+    let scale_columns = 16 / 16;
+    assert_ne!(scale_columns % 4, 0);
     assert!(!legal_k(16));
     assert_eq!(padded_k(16).unwrap(), 64);
     assert_eq!(scale_column_count(64).unwrap(), 4);
@@ -125,12 +126,7 @@ fn length_mismatch_is_refused() {
 #[test]
 fn constraint_cells_use_the_same_three_codes() {
     // Constraint clear = empty, marked = occupied, unknown = missing.
-    let cells = vec![
-        Cell::Empty,
-        Cell::Occupied,
-        Cell::Missing,
-        Cell::Occupied,
-    ];
+    let cells = vec![Cell::Empty, Cell::Occupied, Cell::Missing, Cell::Occupied];
     let tile = splat_grid(1, 4, &cells).unwrap();
     assert_eq!(read_back(&tile).unwrap(), cells);
     assert_eq!(tile.padded_k, 64);
