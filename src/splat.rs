@@ -60,31 +60,20 @@ fn check_grid(rows: usize, cols: usize, len: usize) -> Result<usize, SplatError>
     if cols == 0 {
         return Err(SplatError::ExtentZero { name: "cols" });
     }
-    let expected = rows
-        .checked_mul(cols)
-        .ok_or(SplatError::TileTooLarge {
-            rows,
-            padded_k: cols,
-        })?;
+    let expected = rows.checked_mul(cols).ok_or(SplatError::TileTooLarge {
+        rows,
+        padded_k: cols,
+    })?;
     if len != expected {
-        return Err(SplatError::LengthMismatch {
-            expected,
-            got: len,
-        });
+        return Err(SplatError::LengthMismatch { expected, got: len });
     }
     let pk = padded_k(cols)?;
-    rows.checked_mul(pk).ok_or(SplatError::TileTooLarge {
-        rows,
-        padded_k: pk,
-    })?;
+    rows.checked_mul(pk)
+        .ok_or(SplatError::TileTooLarge { rows, padded_k: pk })?;
     Ok(pk)
 }
 
-fn splat_codes_inner(
-    rows: usize,
-    cols: usize,
-    codes: &[u8],
-) -> Result<Tile, SplatError> {
+fn splat_codes_inner(rows: usize, cols: usize, codes: &[u8]) -> Result<Tile, SplatError> {
     let pk = check_grid(rows, cols, codes.len())?;
     let scale_columns = scale_column_count(pk)?;
     let mut out = vec![MISSING; rows * pk];

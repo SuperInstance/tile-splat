@@ -6,8 +6,7 @@ use std::fs;
 use std::path::Path;
 
 /// Named observe tape SHA-256.
-pub const OBSERVE_SHA256: &str =
-    "02d13650a3bd5393a560970db3747b5033c93e7f68f4d7814ba8eae5650e4008";
+pub const OBSERVE_SHA256: &str = "02d13650a3bd5393a560970db3747b5033c93e7f68f4d7814ba8eae5650e4008";
 /// Spasim occupancy grid side.
 pub const SPASIM_GRID: usize = 128;
 /// Entities per tick.
