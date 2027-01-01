@@ -1,5 +1,7 @@
 # tile-splat
 
+[Source](https://github.com/SuperInstance/tile-splat) · [API docs](https://docs.rs/tile-splat) · [crates.io](https://crates.io/crates/tile-splat)
+
 `tile-splat` rasterizes occupancy and constraint cells into tiles whose inner dimension K is a multiple of 16 and whose NVFP4 scale-column count K/16 is a multiple of 4. That is the cuBLASLt `VEC16_UE4M3` shape named in the holographic ideation. Legal K is a multiple of 64.
 
 Empty is 0. Occupied is 1. Missing is 2. Missing stays a distinct code. If the caller width is not already legal, pad with the missing code. Do not pad missing with empty.
@@ -10,10 +12,14 @@ Library name: `tile_splat`.
 
 ## Install
 
-This is an independent crate.
+```sh
+cargo add tile-splat
+```
+
+To run the tests from a clone:
 
 ```sh
-cargo test --offline
+cargo test
 ```
 
 ## Level 1 — copy-paste a 100-wide row
@@ -60,6 +66,12 @@ pub fn read_back(tile: &Tile) -> Result<Vec<Cell>, SplatError>
 A successful tile shows that those cells were written at the named shape, with missing kept distinct and pad filled with missing. It does not show that a GPU kernel ran, that tensor cores accepted the tile, that NVFP4 packing recovered the cells, or that a rate was measured. Assembler acceptance of `tcgen05` is out of scope.
 
 Read [docs/guide.md](docs/guide.md) for the rules and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`occupancy-tile`](https://crates.io/crates/occupancy-tile): builds the occupancy cells
+- [`pack-layout`](https://crates.io/crates/pack-layout): names how the numbers are laid out before packing
+- [`refine-demand`](https://crates.io/crates/refine-demand): chooses which tiles to refine
 
 ## License
 
